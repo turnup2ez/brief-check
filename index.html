@@ -1,0 +1,102 @@
+﻿<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brief Check — Approved work for coding agents</title>
+<meta name="description" content="A free local MCP server for web agencies. Review each request, draft a price for extras, and give coding agents a brief containing only approved tasks.">
+<meta property="og:title" content="Brief Check · Keep scope creep out of the build."><meta property="og:type" content="website"><meta property="og:description" content="Try a two-task client ticket. See exactly what the coding agent gets before and after approval.">
+<meta property="og:image" content="https://turnup2ez.github.io/brief-check/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:DM;src:url(dm500.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:DM;src:url(dm700.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#fafaf5;color:#112f36;font:500 17px/1.5 DM,Arial,sans-serif;--green:#00694e;--border:#ced8d0;--ink:#112f36}
+h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration:underline}
+a,button{touch-action:manipulation}button{cursor:pointer;color:inherit;background:transparent;border:0;font:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e7a834;outline-offset:3px}
+header,footer,.brand,nav,.actions,.spread,.line,.link,.tab,.sectionTitle{display:flex;align-items:center;gap:16px}
+header,footer,.spread,.sectionTitle{justify-content:space-between}
+.wrap{width:min(90%,1230px);margin:auto}
+header{height:88px;border-bottom:1px solid var(--border)}
+.brand{gap:10px;font-size:24px;letter-spacing:-.065em;font-weight:700;text-decoration:none}.brand img{width:37px}
+nav{gap:28px;font-size:15px;font-weight:700}nav a{text-decoration:none}
+.link{background:var(--ink);color:white;padding:13px 21px;border-radius:9px;gap:18px;justify-content:center;text-decoration:none;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.link:hover{background:var(--green);text-decoration:none}nav .link{padding:10px 16px;font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:clamp(52px,7.7vw,108px) 0}
+.tag{font:700 12px/1.5 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase}
+.kicker{display:flex;gap:10px;align-items:center;color:var(--green)}.kicker:before{width:8px;height:8px;border-radius:50%;background:var(--green);content:''}
+h1,h2{letter-spacing:-.058em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(54px,5.85vw,82px);margin:23px 0 24px}h1 span{color:var(--green)}
+.intro{font-size:clamp(18px,1.45vw,22px);line-height:1.48;color:#455d5e;max-width:26em;letter-spacing:-.025em}
+.actions{margin:32px 0 16px;gap:22px;font-size:15px;font-weight:700;flex-wrap:wrap}.actions .link{background:var(--green)}.actions .link:hover{background:var(--ink)}
+small,.detail{color:#546968;font-size:14px}
+.demo{background-color:#dfeade;background-image:radial-gradient(#aec3b3 .9px,transparent .9px);background-size:14px 14px;padding:27px clamp(17px,2.5vw,38px);border-radius:24px;position:relative}
+.spread{gap:8px;flex-wrap:wrap}.demo .tag{font-size:11px}.tab{background:#fff;border:1px solid #d8e1da;border-radius:9px;padding:4px;gap:2px;margin:0 auto 23px;width:fit-content;box-shadow:0 2px 3px #1b384713}
+.tab button{padding:8px 16px;border-radius:6px;font-size:14px;letter-spacing:-.02em;font-weight:700}
+.tab button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ticket,.agent{padding:21px 23px;background:white;border-radius:15px;box-shadow:0 7px 18px #0e32251a,0 1px 2px #19291b16}
+.ticket .spread{padding-bottom:11px;font-weight:700;letter-spacing:-.025em}
+.ticket .spread span{color:#526761}
+.line{border-top:1px solid #dfe8e2;padding:13px 0;gap:12px;font-size:15px;letter-spacing:-.018em}
+.line:last-child{padding-bottom:2px}.line strong{margin-left:auto;white-space:nowrap;font-size:13px;background:#def4e6;color:#075b40;border-radius:6px;padding:4px 8px}
+.line strong.wait{color:#845212;background:#fff0cf}
+.arrow{display:block;margin:auto;height:40px;width:24px}
+.agent{background:var(--ink);color:white}.agent .tag,.agent .spread{color:#acfac9;font-size:12px}
+.agent p{font-size:17px;margin-top:14px;letter-spacing:-.025em;line-height:1.7;min-height:58px}
+.agent small{display:block;border-top:1px solid #406065;color:#d4e3e0;margin-top:12px;padding-top:12px;font-size:13px}
+.caption{text-align:center;margin-top:16px;font-size:13px}
+.section{border-top:1px solid var(--border);padding:62px 0}.section h2{font-size:clamp(37px,3.95vw,54px);letter-spacing:-.063em}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:38px}
+.tiles .tag{color:var(--green)}h3{letter-spacing:-.035em;font-size:21px;margin:12px 0 6px}.tiles p,.faq p{color:#465c5d;font-size:16px}
+.view{border-radius:13px;display:block;width:100%;margin-top:40px;border:1px solid var(--border)}
+.sectionTitle{align-items:flex-end;flex-wrap:wrap}
+.builds{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 20px}
+.builds a{background:white;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);padding:20px;border-radius:12px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.025em;gap:14px}
+.builds a:hover{border-color:var(--green);color:var(--green)}
+.builds small{display:block;font-size:14px;letter-spacing:0;font-weight:500}
+#download .detail{max-width:800px;font-size:15px}
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:20px}details{border-bottom:1px solid var(--border);padding:15px 0}summary{font-weight:700;cursor:pointer}details p{margin:12px 0}
+footer{font-size:14px;padding:22px 0 38px;border-top:1px solid var(--border);flex-wrap:wrap}
+@media(max-width:960px){.hero{grid-template-columns:1fr;gap:36px;padding:48px 0}.demo{padding:26px 6%}.intro{max-width:32em}h1{font-size:clamp(47px,9vw,78px)}.tiles{gap:20px}.wrap{max-width:710px}}
+@media(max-width:660px){.wrap{width:90%}header{height:74px}.brand{font-size:21px}.brand img{width:31px}nav a:not(.link){display:none}nav .link{padding:10px 12px}.hero{padding:36px 0;gap:27px}h1{font-size:clamp(38px,10.9vw,58px);margin:17px 0}.intro{font-size:17px}.actions{margin:22px 0 10px;gap:15px}.link{font-size:14px;padding:13px 14px;gap:10px}.demo{padding:18px 12px}.tab button{padding:8px;font-size:13px}.tab{margin-bottom:16px}.ticket,.agent{padding:16px}.line{gap:6px;font-size:14px}.line strong{font-size:12px}.agent p{font-size:15px}.tiles,.builds,.faq{grid-template-columns:1fr}.tiles{gap:26px}.section{padding:38px 0}.builds a{font-size:16px}.view{margin-top:24px}}
+</style></head><body>
+<div class="wrap">
+<header><a href="#top" class="brand"><img src="mark.svg" alt="">Brief Check</a><nav><a href="#workflow">How it works</a><a href="https://github.com/turnup2ez/brief-check/blob/main/GUIDE.md">Docs ↗</a><a class="link" href="#download">Download ↓</a></nav></header>
+<main id="top"><div class="hero"><div>
+<p class="tag kicker">Local MCP server &nbsp; / &nbsp; v1.0.0</p>
+<h1>Keep scope<br>creep <span>out of<br>the build.</span></h1>
+<p class="intro">Review a client ticket, quote the extra work and give your coding agent only the tasks your client approved.</p>
+<div class="actions"><a class="link" href="#download">Download free <span>↓</span></a><a href="#workflow">See the workflow</a></div>
+<small>Windows, macOS and Linux · No account required</small></div>
+<div class="demo"><div class="tab" role="group" aria-label="Client decision"><button aria-pressed="true">Before approval</button><button aria-pressed="false">After approval</button></div>
+<div class="ticket"><div class="spread">Client ticket <span class="tag">WEB-41</span></div>
+<div class="line">Update the homepage headline<strong>Included</strong></div><div class="line">Connect the form to HubSpot<strong class="wait" id="fee">$900 extra</strong></div></div>
+<svg class="arrow" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 3v31m-6-6 6 6 6-6" fill="none" stroke="#306755" stroke-width="2"/></svg>
+<div class="agent" aria-live="polite"><div class="spread"><span class="tag">Agent brief</span><b id="count">1 of 2 tasks</b></div><p id="work">✓ &nbsp; Update the homepage headline</p><small id="extra">$900 integration held for client approval.</small></div>
+<div class="caption">Fictional ticket · Switch views to see what changes.</div></div></div>
+<section class="section" id="workflow"><h2>From request to agent brief</h2><div class="tiles">
+<div><div class="tag">01 / Review</div><h3>Split the ticket</h3><p>Paste one request per line. Check your agreement and mark what’s included. Unreviewed items stay out of the brief.</p></div>
+<div><div class="tag">02 / Quote</div><h3>Price the extra work</h3><p>Enter an amount and copy the draft to your client. Record their decision and evidence. Editing an item resets its approval.</p></div>
+<div><div class="tag">03 / Handoff</div><h3>Connect a coding agent</h3><p>Copy a ticket-specific MCP configuration. The worker tool returns the latest approved tasks each time it’s called.</p></div></div>
+<img class="view" src="desk.png" loading="lazy" alt="The local desktop editor showing a $900 change request held outside the one-task agent brief."></section>
+<section class="section" id="download"><div class="sectionTitle"><h2>Download Brief Check</h2><a href="https://github.com/turnup2ez/brief-check/releases/tag/v1.0.0">Release notes ↗</a></div>
+<div class="builds">
+<a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/Brief-Check-1.0.0-windows-amd64.zip"><span>Windows<small>x64 · Tested</small></span>↓ ZIP</a>
+<a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/Brief-Check-1.0.0-macos-arm64.zip"><span>macOS<small>Apple silicon · Preview</small></span>↓ ZIP</a>
+<a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/Brief-Check-1.0.0-macos-amd64.zip"><span>macOS<small>Intel · Preview</small></span>↓ ZIP</a>
+<a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/Brief-Check-1.0.0-linux-amd64.zip"><span>Linux<small>x64 · Preview</small></span>↓ ZIP</a>
+</div><p class="detail">Extract the ZIP into a private, writable folder. Open briefcheck.exe on Windows or run <code>./briefcheck</code> on Mac or Linux. All builds are unsigned. Mac previews are not notarized. Follow your device’s software policies. <a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/turnup2ez/brief-check/blob/main/GUIDE.md">Installation guide</a></p></section>
+<section class="section faq"><h2>Good to know</h2><div>
+<details><summary>What does the project lead decide?</summary><p>You check the agreement, choose the price, send the quote and verify the client’s response. Brief Check stores those decisions and generates the brief. It does not interpret contracts, send messages or collect money.</p></details>
+<details><summary>Can the agent still do other work?</summary><p>Yes. Worker mode limits what this connector returns. Agents can still use their other tools and permissions. Keep the workspace outside their file access and refresh the brief before starting work.</p></details>
+<details><summary>Where does the data go?</summary><p>The editor runs on your computer and saves a plain-text workspace file beside the executable by default. Your MCP client may share tool output with an AI provider. This walkthrough uses fictional data only.</p></details>
+<details><summary>Can I get help with setup?</summary><p>The app is free for internal use. See the <a href="https://github.com/turnup2ez/brief-check#optional-agency-setup">optional $550 agency setup</a> for a guided configuration by email.</p></details>
+</div></section></main>
+<footer><a href="#top" class="brand"><img src="mark.svg" alt="">Brief Check</a><a href="https://github.com/turnup2ez/brief-check">Documentation on GitHub ↗</a></footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('.tab button'),get=id=>document.getElementById(id)
+tabs.forEach((el,i)=>el.onclick=()=>{tabs.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+get('fee').className=i?'':'wait';get('fee').textContent=i?'$900 approved':'$900 extra'
+get('count').textContent=i?'2 of 2 tasks':'1 of 2 tasks'
+get('work').innerHTML='✓ &nbsp; Update the homepage headline'+(i?'<br>✓ &nbsp; Connect the form to HubSpot':'')
+get('extra').textContent=i?'Change order CO-27 recorded. Payment is separate.':'$900 integration held for client approval.'})
+</script></body></html>
+
