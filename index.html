@@ -1,25 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Would you bill for this? · Brief Check</title>
-<meta name="description" content="12 client requests. Can you spot the scope creep? Play the free agency challenge, see your score and get the Brief Check MCP app.">
+<meta name="description" content="Decide which client requests cost extra in 12 fictional projects.">
 <meta property="og:title" content="Would you bill for this? The scope creep challenge"><meta property="og:description" content="12 fictional client requests. Find the hidden extras and challenge a friend."><meta property="og:image" content="https://turnup2ez.github.io/brief-check/challenge.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="explore.css">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="explore.css?v=2">
 </head><body>
-<div class="promo"><b>Brief Check MCP</b><span>Give your agent only approved work.</span><a href="product.html#download">Download free ↓</a></div>
 <div class="layout">
-<aside><div class="brand"><a href="./"><img src="mark.svg" width="34" alt="">Brief Check</a><button id="filterBtn" aria-expanded="false">Filters ☰</button></div>
-<div id="filters"><section><b>Project type</b><div id="categories"></div></section>
-<section><b>Difficulty</b><div id="levels"></div></section></div>
-<section id="score"></section>
-<div class="about"><a href="product.html">Explore the MCP app ↗</a><a href="demo.mp4">Watch demo ↗</a><a href="product.html#download">Downloads & setup ↗</a></div>
-</aside>
+<nav><a class="brand" href="./"><img src="mark.svg" width="31" alt="">Brief Check</a><a href="product.html">Desktop app</a><a class="dark" href="product.html#download">Download</a></nav>
 <main>
-<header><div><h1>Would you bill for this?</h1><p>Read the brief. Spot the scope creep. See how much you catch.</p></div><button class="dark" id="play">Start challenge ↗</button></header>
-<div class="toolbar"><label><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input aria-label="Search projects" placeholder="Search projects" type="search"></label>
-<div id="mode"></div><select aria-label="Sort projects"><option>Featured</option><option>Easy first</option><option>Hard first</option><option>A to Z</option></select></div>
-<div id="grid"></div>
-<footer>Fictional client scenarios with illustrative prices. Your progress stays in this browser. <a href="art/photos.txt">Photography</a> · <a href="https://github.com/turnup2ez/brief-check">Docs</a></footer>
+<header><div><h1>Would you bill for <i>this?</i></h1><p>12 client requests. Decide what the contract covers.</p></div><div id="score"></div></header>
+<div class="toolbar"><div id="mode"></div><label><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input aria-label="Search projects" placeholder="Search projects" type="search"></label>
+<button id="filterBtn" aria-expanded="false" aria-controls="filters">Filters</button><select aria-label="Sort projects"><option>Featured</option><option>Easy first</option><option>Hard first</option><option>A to Z</option></select></div>
+<div id="filters"><section>Project type<div id="categories"></div></section><section>Difficulty<div id="levels"></div></section></div><div id="grid"></div>
+<footer>All projects are fictional. Scores are saved in this browser. <a href="art/photos.txt">Photography</a> · <a href="https://github.com/turnup2ez/brief-check">Docs</a></footer>
 </main></div>
 <dialog><form method="dialog"><button aria-label="Close">×</button></form><div id="body"></div></dialog>
 <div role="status" hidden id="notice"></div>
-<script src="explore.js"></script></body></html>
+<script src="explore.js?v=2"></script></body></html>
