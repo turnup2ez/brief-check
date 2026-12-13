@@ -71,7 +71,7 @@ footer{font-size:14px;padding:22px 0 38px;border-top:1px solid var(--border);fle
 <svg class="arrow" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 3v31m-6-6 6 6 6-6" fill="none" stroke="#306755" stroke-width="2"/></svg>
 <div class="agent" aria-live="polite"><div class="spread"><span class="tag">Agent brief</span><b id="count">1 of 2 tasks</b></div><p id="work">✓ &nbsp; Update the homepage headline</p><small id="extra">$900 integration held for client approval.</small></div>
 <div class="caption">Fictional ticket · Switch views to see what changes.</div></div></div>
-<section class="section" id="workflow"><h2>From request to agent brief</h2><div class="tiles">
+<section class="section" id="workflow"><div class="sectionTitle"><h2>From request to agent brief</h2><a href="demo.mp4" target="_blank" rel="noopener">Watch the 23-second demo ↗</a></div><div class="tiles">
 <div><div class="tag">01 / Review</div><h3>Split the ticket</h3><p>Paste one request per line. Check your agreement and mark what’s included. Unreviewed items stay out of the brief.</p></div>
 <div><div class="tag">02 / Quote</div><h3>Price the extra work</h3><p>Enter an amount and copy the draft to your client. Record their decision and evidence. Editing an item resets its approval.</p></div>
 <div><div class="tag">03 / Handoff</div><h3>Connect a coding agent</h3><p>Copy a ticket-specific MCP configuration. The worker tool returns the latest approved tasks each time it’s called.</p></div></div>
@@ -82,7 +82,7 @@ footer{font-size:14px;padding:22px 0 38px;border-top:1px solid var(--border);fle
 <a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/Brief-Check-1.0.0-macos-arm64.zip"><span>macOS<small>Apple silicon · Preview</small></span>↓ ZIP</a>
 <a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/Brief-Check-1.0.0-macos-amd64.zip"><span>macOS<small>Intel · Preview</small></span>↓ ZIP</a>
 <a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/Brief-Check-1.0.0-linux-amd64.zip"><span>Linux<small>x64 · Preview</small></span>↓ ZIP</a>
-</div><p class="detail">Extract the ZIP into a private, writable folder. Open briefcheck.exe on Windows or run <code>./briefcheck</code> on Mac or Linux. All builds are unsigned. Mac previews are not notarized. Follow your device’s software policies. <a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/turnup2ez/brief-check/blob/main/GUIDE.md">Installation guide</a></p></section>
+</div><p class="detail">Extract the ZIP into a private, writable folder. Open briefcheck.exe on Windows or run <code>./briefcheck</code> on Mac or Linux. All builds are unsigned. Mac previews are not notarized. Follow your device’s software policies. <a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/turnup2ez/brief-check/blob/main/GUIDE.md">Installation guide</a></p><p style="margin-top:18px" class="detail">Need help connecting a project? <a href="mailto:turnup2ez@2ezbuilds.com?subject=Brief%20Check%20setup%20inquiry&amp;body=Operating%20system%3A%20%0AMCP%20client%3A%20%0AWorkflow%20summary%20%28no%20client%20data%29%3A%20">Ask about $550 setup by email ↗</a></p></section>
 <section class="section faq"><h2>Good to know</h2><div>
 <details><summary>What does the project lead decide?</summary><p>You check the agreement, choose the price, send the quote and verify the client’s response. Brief Check stores those decisions and generates the brief. It does not interpret contracts, send messages or collect money.</p></details>
 <details><summary>Can the agent still do other work?</summary><p>Yes. Worker mode limits what this connector returns. Agents can still use their other tools and permissions. Keep the workspace outside their file access and refresh the brief before starting work.</p></details>
@@ -99,4 +99,5 @@ get('count').textContent=i?'2 of 2 tasks':'1 of 2 tasks'
 get('work').innerHTML='✓ &nbsp; Update the homepage headline'+(i?'<br>✓ &nbsp; Connect the form to HubSpot':'')
 get('extra').textContent=i?'Change order CO-27 recorded. Payment is separate.':'$900 integration held for client approval.'})
 </script></body></html>
+
 
