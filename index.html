@@ -1,19 +1,38 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Would you bill for this? · Brief Check</title>
-<meta name="description" content="Decide which client requests cost extra in 12 fictional projects.">
-<meta property="og:title" content="Would you bill for this? The scope creep challenge"><meta property="og:description" content="12 fictional client requests. Find the hidden extras and challenge a friend."><meta property="og:image" content="https://turnup2ez.github.io/brief-check/challenge.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="explore.css?v=2">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brief Check | Quote extra work before you start</title>
+<meta name="description" content="Draft a client reply for out-of-scope web work. Separate included edits from paid changes and ask for approval.">
+<meta property="og:title" content="Brief Check · Quote extra work before you start">
+<meta property="og:image" content="https://turnup2ez.github.io/brief-check/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="quote.css">
+<script>function route(){const h=location.hash;if(/^#case-([1-9]|1[0-2])$/.test(h))location.replace('challenge.html'+h);else if(['#workflow','#download'].includes(h))location.replace('product.html'+h)}route();addEventListener('hashchange',route)</script>
 </head><body>
-<div class="layout">
-<nav><a class="brand" href="./"><img src="mark.svg" width="31" alt="">Brief Check</a><a href="product.html">Desktop app</a><a class="dark" href="product.html#download">Download</a></nav>
+<nav><a class="logo" href="./"><img src="mark.svg" width="34" alt="">Brief Check</a><a href="product.html">Free desktop app</a><a href="#setup">Agency setup ↓</a></nav>
 <main>
-<header><div><h1>Would you bill for <i>this?</i></h1><p>12 client requests. Decide what the contract covers.</p></div><div id="score"></div></header>
-<div class="toolbar"><div id="mode"></div><label><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input aria-label="Search projects" placeholder="Search projects" type="search"></label>
-<button id="filterBtn" aria-expanded="false" aria-controls="filters">Filters</button><select aria-label="Sort projects"><option>Featured</option><option>Easy first</option><option>Hard first</option><option>A to Z</option></select></div>
-<div id="filters"><section>Project type<div id="categories"></div></section><section>Difficulty<div id="levels"></div></section></div><div id="grid"></div>
-<footer>All projects are fictional. Scores are saved in this browser. <a href="art/photos.txt">Photography</a> · <a href="https://github.com/turnup2ez/brief-check">Docs</a></footer>
-</main></div>
-<dialog><form method="dialog"><button aria-label="Close">×</button></form><div id="body"></div></dialog>
-<div role="status" hidden id="notice"></div>
-<script src="explore.js?v=2"></script></body></html>
+<header><div><div class="tag">For web agencies &amp; freelancers</div>
+<h1>Quote the extra work<br><em>before you start.</em></h1></div>
+<p>When a client slips a new feature into a round of edits, spell out what’s covered and get the extra fee approved in writing.</p></header>
+<section class="desk" aria-label="Change request quote">
+<form id="editor">
+<div class="row"><h2>Change request</h2><button type="reset">Reset example</button></div>
+<label for="included">Already in scope</label><input id="included" required maxlength="250" value="Update the homepage headline">
+<label for="extra">Extra work</label><input id="extra" required maxlength="250" value="Connect the contact form to HubSpot">
+<label for="fee">Additional fee (USD)</label><div class="fee"><span>$</span><input id="fee" type="number" required min=".01" step=".01" max="99999999" value="900"></div>
+<small>You set the scope and price. Entries stay in this tab.</small>
+</form>
+<article><div class="row"><h2>Client reply</h2><span class="tag">Draft</span></div>
+<div id="draft" aria-live="polite"></div>
+<div class="row"><button type="button" class="action" id="copy">Copy reply</button><small role="status" id="status">Review before sending.</small></div>
+</article></section>
+<section id="setup">
+<div><div class="tag">Brief Check for desktop</div><h2>What goes to your coding agent?</h2>
+<p>When the client replies, record their decision in the free desktop app. Your coding agent can read approved tasks through a local MCP connection. Pending extras stay out of that brief.</p>
+<a href="product.html">See the demo and download free →</a></div>
+<div><div class="tag">Guided setup by email</div><h2>$550 <em>one time</em></h2>
+<p>We’ll map one project workflow, review a sample ticket and prepare the configuration for one compatible local MCP client. You install it. We include a written handoff and one revision.</p>
+<a class="action" href="mailto:turnup2ez@2ezbuilds.com?subject=Brief%20Check%20%24550%20setup%20inquiry&amp;body=Operating%20system%3A%20%0AMCP%20client%3A%20%0AWorkflow%20%28no%20client%20data%20or%20credentials%29%3A%20">Ask about setup ↗</a>
+<small>Send your OS and MCP client to turnup2ez@2ezbuilds.com. Leave out client data. We confirm fit before payment.</small></div>
+</section></main>
+<footer>2EZ Builds <a href="challenge.html">Play the scope challenge</a><a href="https://github.com/turnup2ez/brief-check/blob/main/GUIDE.md">MCP guide ↗</a></footer>
+<script src="quote.js"></script></body></html>
