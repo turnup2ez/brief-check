@@ -1,38 +1,41 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brief Check | Quote extra work before you start</title>
-<meta name="description" content="Draft a client reply for out-of-scope web work. Separate included edits from paid changes and ask for approval.">
-<meta property="og:title" content="Brief Check · Quote extra work before you start">
-<meta property="og:image" content="https://turnup2ez.github.io/brief-check/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="quote.css">
+<title>Brief Check — What would you charge?</title>
+<meta name="description" content="See how five studios might quote extra work. Draft a change request for your own client.">
+<meta property="og:title" content="What would you charge? — Brief Check">
+<meta property="og:image" content="https://turnup2ez.github.io/brief-check/edition.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="stamp.svg"><link rel="stylesheet" href="quote.css?v=4">
 <script>function route(){const h=location.hash;if(/^#case-([1-9]|1[0-2])$/.test(h))location.replace('challenge.html'+h);else if(['#workflow','#download'].includes(h))location.replace('product.html'+h)}route();addEventListener('hashchange',route)</script>
 </head><body>
-<nav><a class="logo" href="./"><img src="mark.svg" width="34" alt="">Brief Check</a><a href="product.html">Free desktop app</a><a href="#setup">Agency setup ↓</a></nav>
+<nav><a class="logo" href="./"><img src="stamp.svg" width="34" alt="">Brief Check</a><a href="challenge.html">Challenge</a><a href="product.html">Desktop app</a><button id="new">＋ New quote</button></nav>
 <main>
-<header><div><div class="tag">For web agencies &amp; freelancers</div>
-<h1>Quote the extra work<br><em>before you start.</em></h1></div>
-<p>When a client slips a new feature into a round of edits, spell out what’s covered and get the extra fee approved in writing.</p></header>
-<section class="desk" aria-label="Change request quote">
-<form id="editor">
-<div class="row"><h2>Change request</h2><button type="reset">Reset example</button></div>
-<label for="included">Already in scope</label><input id="included" required maxlength="250" value="Update the homepage headline">
-<label for="extra">Extra work</label><input id="extra" required maxlength="250" value="Connect the contact form to HubSpot">
-<label for="fee">Additional fee (USD)</label><div class="fee"><span>$</span><input id="fee" type="number" required min=".01" step=".01" max="99999999" value="900"></div>
-<small>You set the scope and price. Entries stay in this tab.</small>
+<section id="spread" aria-label="Example change orders">
+<figure><img id="photo" src="art/18.jpg" alt=""><div id="poster" aria-hidden="true"></div>
+<figcaption><span id="category"></span><span id="number"></span></figcaption></figure>
+<article>
+<div class="eyebrow"><span id="client"></span> / Client request</div>
+<h1 id="request"></h1>
+<div id="scope"></div>
+<div class="total"><div><small>Additional fee</small><strong id="price"></strong></div>
+<button class="primary" id="preview">Preview reply ↗</button></div>
+</article>
+</section>
+<div class="rail"><div id="projects"></div><div class="arrows"><button aria-label="Previous request" id="prev">←</button><button aria-label="Next request" id="next">→</button></div></div>
+<section id="setup"><div><h2>Who tells the developer?</h2><p>When your client says yes, record the change in Brief Check for desktop. Your coding agent can read the approved tasks through a local MCP connection.</p><a href="product.html">Watch the demo &amp; download free ↗</a></div>
+<div><h2>Agency setup · $550</h2><p>We’ll review one sample ticket, map your workflow and prepare one compatible MCP configuration by email. Includes written instructions and one revision. You install it.</p>
+<a href="mailto:turnup2ez@2ezbuilds.com?subject=Brief%20Check%20setup%20%24550&amp;body=Operating%20system%3A%20%0AMCP%20client%3A%20%0AWorkflow%20%28no%20client%20data%29%3A%20">Ask about setup ↗</a></div></section>
+</main>
+<footer><a href="challenge.html">Challenge</a> · <a href="product.html">Desktop app</a> · Fictional projects · <a href="art/photos.txt">Photography</a> · 2EZ Builds</footer>
+<dialog aria-labelledby="title">
+<div class="row"><h2 id="title">Client reply</h2><button id="close" aria-label="Close">×</button></div>
+<form id="editor" hidden>
+<label>Already covered<input id="included" required maxlength="250" placeholder="Homepage edits"></label>
+<label>Additional work<input id="extra" required maxlength="250" placeholder="A second language"></label>
+<label>Extra fee in USD<input id="fee" type="number" required min=".01" step=".01" max="99999999" placeholder="650"></label>
 </form>
-<article><div class="row"><h2>Client reply</h2><span class="tag">Draft</span></div>
 <div id="draft" aria-live="polite"></div>
-<div class="row"><button type="button" class="action" id="copy">Copy reply</button><small role="status" id="status">Review before sending.</small></div>
-</article></section>
-<section id="setup">
-<div><div class="tag">Brief Check for desktop</div><h2>What goes to your coding agent?</h2>
-<p>When the client replies, record their decision in the free desktop app. Your coding agent can read approved tasks through a local MCP connection. Pending extras stay out of that brief.</p>
-<a href="product.html">See the demo and download free →</a></div>
-<div><div class="tag">Guided setup by email</div><h2>$550 <em>one time</em></h2>
-<p>We’ll map one project workflow, review a sample ticket and prepare the configuration for one compatible local MCP client. You install it. We include a written handoff and one revision.</p>
-<a class="action" href="mailto:turnup2ez@2ezbuilds.com?subject=Brief%20Check%20%24550%20setup%20inquiry&amp;body=Operating%20system%3A%20%0AMCP%20client%3A%20%0AWorkflow%20%28no%20client%20data%20or%20credentials%29%3A%20">Ask about setup ↗</a>
-<small>Send your OS and MCP client to turnup2ez@2ezbuilds.com. Leave out client data. We confirm fit before payment.</small></div>
-</section></main>
-<footer>2EZ Builds <a href="challenge.html">Play the scope challenge</a><a href="https://github.com/turnup2ez/brief-check/blob/main/GUIDE.md">MCP guide ↗</a></footer>
-<script src="quote.js"></script></body></html>
+<div class="row"><button id="edit">Edit terms</button><button class="primary" id="copy">Copy reply</button></div><small id="status" role="status"></small>
+</dialog>
+<script src="quote.js?v=4"></script></body></html>
+
