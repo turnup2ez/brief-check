@@ -1,8 +1,8 @@
 # Brief Check
 
-**Keep unapproved work out of your coding agent’s brief.** Review each part of a client ticket, quote the extras and pass along only the work that has been approved.
+A client asks for a headline edit and a $900 HubSpot integration. Brief Check lets you give your coding agent the edit today and add the integration once the client approves the fee.
 
-[Try the fictional walkthrough](https://turnup2ez.github.io/brief-check/) · [Download the desktop app](https://github.com/turnup2ez/brief-check/releases/latest) · [Read the guide](GUIDE.md)
+[Explore five sample quotes](https://turnup2ez.github.io/brief-check/) · [Play the challenge](https://turnup2ez.github.io/brief-check/challenge.html) · [Download the desktop app](https://github.com/turnup2ez/brief-check/releases/latest) · [Read the guide](GUIDE.md)
 
 ![Brief Check review desk showing one included request and a $900 extra](desk.png)
 

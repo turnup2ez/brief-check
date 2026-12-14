@@ -6,7 +6,7 @@
 <meta property="og:title" content="What would you charge? — Brief Check">
 <meta property="og:image" content="https://turnup2ez.github.io/brief-check/edition.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="stamp.svg"><link rel="stylesheet" href="quote.css?v=4">
-<script>function route(){const h=location.hash;if(/^#case-([1-9]|1[0-2])$/.test(h))location.replace('challenge.html'+h);else if(['#workflow','#download'].includes(h))location.replace('product.html'+h)}route();addEventListener('hashchange',route)</script>
+<script>function route(){const h=location.hash;if(h==='#new'){const start=()=>{document.getElementById('new').click();history.replaceState(null,'',location.pathname)};if(document.readyState==='loading')addEventListener('DOMContentLoaded',start,{once:true});else start()}if(/^#case-([1-9]|1[0-2])$/.test(h))location.replace('challenge.html'+h);else if(['#workflow','#download'].includes(h))location.replace('product.html'+h)}route();addEventListener('hashchange',route)</script>
 </head><body>
 <nav><a class="logo" href="./"><img src="stamp.svg" width="34" alt="">Brief Check</a><a href="challenge.html">Challenge</a><a href="product.html">Desktop app</a><button id="new">＋ New quote</button></nav>
 <main>
@@ -22,7 +22,7 @@
 </article>
 </section>
 <div class="rail"><div id="projects"></div><div class="arrows"><button aria-label="Previous request" id="prev">←</button><button aria-label="Next request" id="next">→</button></div></div>
-<section id="setup"><div><h2>Who tells the developer?</h2><p>When your client says yes, record the change in Brief Check for desktop. Your coding agent can read the approved tasks through a local MCP connection.</p><a href="product.html">Watch the demo &amp; download free ↗</a></div>
+<section id="setup"><div><h2>Which tasks can the agent see?</h2><p>When your client says yes, record the change in Brief Check for desktop. Your coding agent can read the approved tasks through a local MCP connection.</p><a href="product.html">Watch the demo &amp; download free ↗</a></div>
 <div><h2>Agency setup · $550</h2><p>We’ll review one sample ticket, map your workflow and prepare one compatible MCP configuration by email. Includes written instructions and one revision. You install it.</p>
 <a href="mailto:turnup2ez@2ezbuilds.com?subject=Brief%20Check%20setup%20%24550&amp;body=Operating%20system%3A%20%0AMCP%20client%3A%20%0AWorkflow%20%28no%20client%20data%29%3A%20">Ask about setup ↗</a></div></section>
 </main>

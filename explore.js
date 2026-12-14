@@ -12,7 +12,7 @@ const cards=[
 [5,'Moss Goods','Moss',null,'Commerce','Hard','The first six product variants are included. Further variants cost $75 each. Four are live.','Can we add the four new colors this week?',1,150,'Two slots remain. Quote only the two extra variants, for $150 total.'],
 [13,'Fieldwork','Fieldwork',null,'Design','Medium','A brand kit with light and dark marks, including SVG exports.','Could we get the dark mark as an SVG too?',0,0,'The agreement covers both versions in SVG.']
 ]
-const $=s=>document.querySelector(s), grid=$('#grid'),d=$('dialog'),body=$('#body'),cash=n=>'$'+n.toLocaleString('en-US'),levels=['Easy','Medium','Hard'],choices=['Included','Charge extra','Ask for details'],link='https://turnup2ez.github.io/brief-check/'
+const $=s=>document.querySelector(s), grid=$('#grid'),d=$('dialog'),body=$('#body'),cash=n=>'$'+n.toLocaleString('en-US'),levels=['Easy','Medium','Hard'],choices=['Included','Charge extra','Ask for details'],link='https://turnup2ez.github.io/brief-check/challenge.html'
 let saved=[],answers={},mode='All projects',type='All',level='Any',q='',sort='Featured'
 try{const v=JSON.parse(localStorage.getItem('brief-game-v1'));if(v&&Array.isArray(v.saved)&&v.answers){saved=v.saved;answers=v.answers}}catch{}
 function store(){try{localStorage.setItem('brief-game-v1',JSON.stringify({saved,answers}))}catch{}}
@@ -39,23 +39,23 @@ function modal(html){body.innerHTML=html;if(!d.open)d.showModal();d.scrollTop=0}
 
 function play(i){
  const [,name,,,cat,lev,terms,ask,right,amount,why]=cards[i],a=answers[i],done=i in answers
- modal(`<div class="label">${cat} · ${lev} · ${i+1}/12</div><h2>${name}</h2><b>Agreed scope</b><p>${terms}</p><blockquote>“${ask}”</blockquote>`+
+ modal(`<div class="label">${cat} · ${lev} · ${i+1}/12</div><h2>${name}</h2><blockquote>“${ask}”</blockquote><b>Original agreement</b><p>${terms}</p>`+
  (done?`<p class="muted">You chose ${choices[a]}</p><div class="answer ${a===right?'':'no'}"><b>${a===right?'Correct':'Answer'} · ${choices[right]} ${amount?cash(amount):''}</b><p>${why}</p></div><div class="buttons">${btn('play',metrics().n===12?'See results':'Next project →','dark')}${btn('score','Scorecard')}</div>`:`<div class="buttons">${choices.map((c,j)=>btn('pick',c)).join('')}</div>`)+`<div class="buttons links">${btn('copy','Copy link')}<a class="pill" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent('Would you bill for this? “'+ask+'” '+link+'#case-'+(i+1))}">Share on X ↗</a></div><small id="msg"></small>`)
  body.dataset.i=i
 }
 function score(confirm=false){
  const {n,c,m}=metrics()
  const text=`I got ${c}/${n} on Brief Check. Which requests would you charge for? ${link}`
- modal(`<div class="label">Your scorecard · ${n} of 12 played</div><h2>${n?c+' of '+n+' correct':'What would you charge?'}</h2><p>${n?cash(m)+' in fictional extras spotted.':'Choose a project to begin.'}</p><div class="meter" style="background:#ddd"><div style="background:#067153;width:${c/12*100}%"></div></div><div class="buttons">${n<12?btn('play','Continue','dark'):''}${n?btn('png','Save score image')+'<a class="pill" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'">Share on X ↗</a>':''}</div><p><a href="product.html">About the desktop app</a></p>${n?btn(confirm?'reset':'confirm',confirm?'Confirm reset of all answers':'Reset score'):''}`)
+ modal(`<div class="label">Your scorecard · ${n} of 12 played</div><h2>${n?c+' of '+n+' correct':'What would you charge?'}</h2><p>${n?cash(m)+' in sample fees identified.':'Choose a project to begin.'}</p><div class="meter" style="background:#ddd"><div style="background:#ed5128;width:${c/12*100}%"></div></div><div class="buttons">${n<12?btn('play','Continue','dark'):''}${n?btn('png','Save score image')+'<a class="pill" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'">Share on X ↗</a>':''}</div><p><a href="product.html">See how to track an approval →</a></p>${n?btn(confirm?'reset':'confirm',confirm?'Confirm reset of all answers':'Reset score'):''}`)
 }
 function png(){
  const {n,c,m}=metrics(),canvas=document.createElement('canvas');canvas.width=1200;canvas.height=630
  const ctx=canvas.getContext('2d')
- ctx.fillStyle='#102e29';ctx.fillRect(0,0,1200,630)
+ ctx.fillStyle='#191917';ctx.fillRect(0,0,1200,630)
  function draw(s,y,size,color='#fff'){ctx.fillStyle=color;ctx.font='700 '+size+'px DM, sans-serif';ctx.fillText(s,68,y,1064)}
- draw('BRIEF CHECK     /     SCOPE CREEP CHALLENGE',92,27,'#baffd7')
- draw(c+' / '+n+' correct',292,134);draw(cash(m)+' in fictional extras spotted',386,52,'#baffd7')
- draw('Would you bill for this?',516,39);draw('turnup2ez.github.io/brief-check',567,28)
+ draw('BRIEF CHECK     /     CLIENT REQUESTS',92,27,'#ff996f')
+ draw(c+' / '+n+' correct',292,134);draw(cash(m)+' in sample fees identified',386,52,'#ff996f')
+ draw('Would you bill for this?',516,39);draw('turnup2ez.github.io/brief-check/challenge.html',567,28)
  let a=document.createElement('a');a.href=canvas.toDataURL();a.download='brief-check-score.png';a.click()
 }
 function next(){const i=cards.findIndex((_,i)=>!(i in answers));i<0?score():play(i)}

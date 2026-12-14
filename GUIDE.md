@@ -1,8 +1,9 @@
-# Brief Check 1.0
+# Brief Check for desktop
 
-A local review desk for agencies that delegate client requests to coding agents. One ticket can contain an included task, a separate quote and an undecided request. The worker gets just the approved tasks.
+A client asks for a headline edit and a HubSpot connection. The edit is included. The connection costs $900 and still needs approval. Open sample ticket WEB-41 to see which task the coding agent can read.
 
-## Start in a few minutes
+## Run the sample
+
 
 1. Extract the entire archive into a writable folder you control, outside the coding agent's working directory. Keep this folder private. No package manager, npm account or Node.js installation is needed.
 2. On Windows, open briefcheck.exe. On macOS or Linux, run `./briefcheck` from the extracted folder in a terminal. These are unsigned builds. The macOS packages are not notarized. If your device requires signed software, use a supported device or wait for a signed build.

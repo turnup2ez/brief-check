@@ -3,8 +3,8 @@
 <title>Brief Check — Approved work for coding agents</title>
 <meta name="description" content="A free local MCP server for web agencies. Review each request, draft a price for extras, and give coding agents a brief containing only approved tasks.">
 <meta property="og:title" content="Brief Check for desktop"><meta property="og:type" content="website"><meta property="og:description" content="Try a two-task client ticket. See exactly what the coding agent gets before and after approval.">
-<meta property="og:image" content="https://turnup2ez.github.io/brief-check/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:image" content="https://turnup2ez.github.io/brief-check/share.png?v=101"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="stamp.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:DM;src:url(dm500.woff2);font-weight:500;font-display:swap}
 @font-face{font-family:DM;src:url(dm700.woff2);font-weight:700;font-display:swap}
@@ -56,14 +56,26 @@ h3{letter-spacing:-.035em;font-size:21px;margin:12px 0 6px}.faq p{color:#465c5d;
 footer{font-size:14px;padding:22px 0 38px;border-top:1px solid var(--border);flex-wrap:wrap}
 @media(max-width:960px){.hero{grid-template-columns:1fr;gap:36px;padding:48px 0}.demo{padding:26px 6%}.intro{max-width:32em}h1{font-size:clamp(47px,9vw,78px)}.wrap{max-width:710px}}
 @media(max-width:660px){.wrap{width:90%}header{height:74px}.brand{font-size:21px}.brand img{width:31px}nav a:not(.link){display:none}nav .link{padding:10px 12px}.hero{padding:36px 0;gap:27px}h1{font-size:clamp(38px,10.9vw,58px);margin:17px 0}.intro{font-size:17px}.actions{margin:22px 0 10px;gap:15px}.link{font-size:14px;padding:13px 14px;gap:10px}.demo{padding:18px 12px}.tab button{padding:8px;font-size:13px}.tab{margin-bottom:16px}.ticket,.agent{padding:16px}.line{gap:6px;font-size:14px}.line strong{font-size:12px}.agent p{font-size:15px}.tiles,.builds,.faq{grid-template-columns:1fr}.section{padding:38px 0}.builds a{font-size:16px}.view{margin-top:24px}}
+
+body{background:#fafaf8;color:#191917;--green:#aa3413;--ink:#191917;--border:#dadad6}
+.wrap{width:min(93%,1500px)}.brand img{width:34px}.brand{font-size:25px}nav{font-weight:500}
+.hero{padding:clamp(38px,5vw,80px) 0}h1{font-size:clamp(42px,4.8vw,76px)}
+.hero>div:first-child>.tag:before{content:"";display:inline-block;width:9px;height:9px;background:#ef4a20;margin-right:10px}
+.intro,.detail,small,.faq p{color:#54544f}
+.demo{background:#edece7;border-radius:0}.tab,.link,.ticket,.agent,.view,.builds a{border-radius:5px}
+.agent .tag,.agent .spread,.agent small{color:#f6f5f1}.agent small{border-color:#64635e}
+.line strong.wait{color:#9a3011;background:#ffede6}.arrow path{stroke:#e54b20}
+.builds{display:block}.builds a{border:0;border-top:1px solid var(--border);border-radius:0;background:transparent}
+.builds a:hover{background:#edece7}.builds small{display:inline-block;margin-left:16px}
+@media(max-width:660px){h1{font-size:clamp(36px,9.8vw,50px)}.brand{font-size:21px}.builds small{margin:0;display:block}}
 </style></head><body>
 <div class="wrap">
-<header><a href="./" class="brand"><img src="mark.svg" alt="">Brief Check</a><nav><a href="#workflow">How it works</a><a href="https://github.com/turnup2ez/brief-check/blob/main/GUIDE.md">Docs</a><a class="link" href="#download">Download</a></nav></header>
+<header><a href="./" class="brand"><img src="stamp.svg" alt="">Brief Check</a><nav><a href="challenge.html">Challenge</a><a href="./#new">New quote</a><a href="https://github.com/turnup2ez/brief-check/blob/main/GUIDE.md">Docs</a><a class="link" href="#download">Download</a></nav></header>
 <main id="top"><div class="hero"><div>
 
-<h1>Brief Check<br><span>for desktop</span></h1>
-<p class="intro">You decide which tasks a client has approved. Brief Check shares those tasks with your coding agent through a local MCP server.</p>
-<div class="actions"><a class="link" href="#download">Free download</a><a href="demo.mp4">Watch demo</a></div>
+<div class="tag">Brief Check / Desktop</div><h1>“Can you also connect the form to HubSpot?”</h1>
+<p class="intro">The headline edit is covered. The $900 integration needs a yes. Record the client’s decision and see what your coding agent can read through MCP.</p>
+<div class="actions"><a class="link" href="#download">Download free ↓</a><a href="demo.mp4?v=101">Watch demo</a></div>
 <small>Windows, macOS and Linux</small></div>
 <div class="demo"><div class="tab" role="group" aria-label="Client decision"><button aria-pressed="true">Before approval</button><button aria-pressed="false">After approval</button></div>
 <div class="ticket"><div class="spread">Sample ticket <span class="tag">WEB-41</span></div>
@@ -71,21 +83,21 @@ footer{font-size:14px;padding:22px 0 38px;border-top:1px solid var(--border);fle
 <svg class="arrow" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 3v31m-6-6 6 6 6-6" fill="none" stroke="#306755" stroke-width="2"/></svg>
 <div class="agent" aria-live="polite"><div class="spread"><span class="tag">Agent brief</span><b id="count">1 of 2 tasks</b></div><p id="work">✓ &nbsp; Update the homepage headline</p><small id="extra">$900 integration held for client approval.</small></div>
 </div></div>
-<section class="section" id="workflow"><div class="sectionTitle"><h2>Review a ticket</h2></div><p class="detail" style="margin-top:20px">Paste one request per line. Price any extras and send the draft quote to your client. Record their decision to update the brief. Editing a request puts it back on hold.</p><img class="view" src="desk.png" loading="lazy" alt="The local desktop editor showing a $900 change request held outside the one-task agent brief."></section>
-<section class="section" id="download"><div class="sectionTitle"><h2>Download Brief Check</h2><a href="https://github.com/turnup2ez/brief-check/releases/tag/v1.0.0">Release notes</a></div>
+<section class="section" id="workflow"><div class="sectionTitle"><h2>Inside the desktop app</h2></div><p class="detail" style="margin-top:20px">Paste one request per line. Price any extras and send the draft quote to your client. Record their decision to update the brief. Editing a request puts it back on hold.</p><img class="view" src="desk.png?v=101" loading="lazy" alt="The local desktop editor showing a $900 change request held outside the one-task agent brief."></section>
+<section class="section" id="download"><div class="sectionTitle"><h2>Download Brief Check</h2><a href="https://github.com/turnup2ez/brief-check/releases/tag/v1.0.1">Release notes</a></div>
 <div class="builds">
-<a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/Brief-Check-1.0.0-windows-amd64.zip"><span>Windows<small>x64 · Tested</small></span>ZIP</a>
-<a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/Brief-Check-1.0.0-macos-arm64.zip"><span>macOS<small>Apple silicon · Preview</small></span>ZIP</a>
-<a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/Brief-Check-1.0.0-macos-amd64.zip"><span>macOS<small>Intel · Preview</small></span>ZIP</a>
-<a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/Brief-Check-1.0.0-linux-amd64.zip"><span>Linux<small>x64 · Preview</small></span>ZIP</a>
-</div><p class="detail">Extract the ZIP into a private, writable folder. Open briefcheck.exe on Windows or run <code>./briefcheck</code> on Mac or Linux. All builds are unsigned. Mac previews are not notarized. Follow your device’s software policies. <a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/turnup2ez/brief-check/blob/main/GUIDE.md">Installation guide</a></p><p style="margin-top:18px" class="detail"><a href="mailto:turnup2ez@2ezbuilds.com?subject=Brief%20Check%20setup%20inquiry&amp;body=Operating%20system%3A%20%0AMCP%20client%3A%20%0AWorkflow%20summary%20%28no%20client%20data%29%3A%20">Email us about guided setup ($550)</a></p></section>
-<section class="section faq"><h2>Questions</h2><div>
+<a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.1/Brief-Check-1.0.1-windows-amd64.zip"><span>Windows<small>x64 · Tested</small></span>ZIP</a>
+<a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.1/Brief-Check-1.0.1-macos-arm64.zip"><span>macOS<small>Apple silicon · Preview</small></span>ZIP</a>
+<a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.1/Brief-Check-1.0.1-macos-amd64.zip"><span>macOS<small>Intel · Preview</small></span>ZIP</a>
+<a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.1/Brief-Check-1.0.1-linux-amd64.zip"><span>Linux<small>x64 · Preview</small></span>ZIP</a>
+</div><p class="detail">Extract the ZIP into a private, writable folder. Open briefcheck.exe on Windows or run <code>./briefcheck</code> on Mac or Linux. All builds are unsigned. Mac previews are not notarized. Follow your device’s software policies. <a href="https://github.com/turnup2ez/brief-check/releases/download/v1.0.1/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/turnup2ez/brief-check/blob/main/GUIDE.md">Installation guide</a></p><p style="margin-top:18px" class="detail"><a href="mailto:turnup2ez@2ezbuilds.com?subject=Brief%20Check%20setup%20inquiry&amp;body=Operating%20system%3A%20%0AMCP%20client%3A%20%0AWorkflow%20summary%20%28no%20client%20data%29%3A%20">Ask about guided setup ($550) ↗</a></p></section>
+<section class="section faq"><h2>Before you install</h2><div>
 <details><summary>What does the project lead decide?</summary><p>You check the agreement, choose the price, send the quote and verify the client’s response. Brief Check stores those decisions and generates the brief. It does not interpret contracts, send messages or collect money.</p></details>
 <details><summary>Can the agent still do other work?</summary><p>Yes. Worker mode limits what this connector returns. Agents can still use their other tools and permissions. Keep the workspace outside their file access and refresh the brief before starting work.</p></details>
 <details><summary>Where does the data go?</summary><p>The editor runs on your computer and saves a plain-text workspace file beside the executable by default. Your MCP client may share tool output with an AI provider. This walkthrough uses fictional data only.</p></details>
 
 </div></section></main>
-<footer><a href="./" class="brand"><img src="mark.svg" alt="">Brief Check</a><a href="https://github.com/turnup2ez/brief-check">Documentation on GitHub</a></footer>
+<footer><a href="./" class="brand"><img src="stamp.svg" alt="">Brief Check</a><a href="https://github.com/turnup2ez/brief-check">Documentation on GitHub</a></footer>
 </div>
 <script>
 const tabs=document.querySelectorAll('.tab button'),get=id=>document.getElementById(id)
